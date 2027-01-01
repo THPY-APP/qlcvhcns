@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HR & Admin Control Center</title>
+<title>HR &amp; Admin Control Center</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.45 system-ui,Roboto,Arial,sans-serif;background:#eef1f7;color:#172033;padding:calc(58px + env(safe-area-inset-top)) 0 calc(84px + env(safe-area-inset-bottom))}
@@ -57,12 +57,38 @@ nav button{flex:0;display:flex;align-items:center;gap:8px;font-size:14px}nav svg
 main{max-width:1100px;padding:20px}.so{grid-template-columns:repeat(4,1fr)}
 .loc{max-width:520px}#fab{bottom:28px}
 #sheet{align-items:center}#sheet .panel{border-radius:16px}}
-</style></head><body>
-<header><span id="title">HR & Admin Control Center</span><span><span id="who"></span> <button id="out" onclick="logout()" hidden style="background:#fff;color:#1a73e8;padding:6px 10px;font-size:13px">Đăng xuất</button></span></header>
+/* Logo và hình nền do IT tải lên trong app */
+body::after{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(#ffffffb3,#ffffffb3),var(--nen,none) center/cover}
+header>span:first-child::before{content:'';display:inline-block;width:34px;height:34px;margin-right:8px;vertical-align:middle;background:var(--logo,none) center/contain no-repeat}
+.login::before{content:'';display:block;height:90px;margin-bottom:12px;background:var(--logo,none) center/contain no-repeat}
+/* Bộ màu navy + vàng hướng dương */
+body::after{background:linear-gradient(#f4f7fbe6,#f4f7fb99),var(--nen,none) center/cover}
+button{background:#17427a}button.ok{background:#1e7d46}button.ghost{background:#e8eff8;color:#17427a}
+header{border-bottom:3px solid #d9a21b}
+header>span:first-child{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+header>span:last-child{margin-left:auto;white-space:nowrap}
+header #out{color:#17427a!important}
+nav{background:#17427a;border-color:#17427a}nav button,nav .on{background:none;color:#fff}
+nav button.on{background:#ffffff26}nav .on svg{background:none}
+.row,.so div{background:#fffffff2;border-color:#dce4ee}
+.so div,section.row{border-top:4px solid #17427a;border-radius:14px}
+.so div{color:#4b5a70}.so b,section h3,section summary b,.cot b{color:#17427a}.so b.late{color:#c5221f}
+.cot i{background:#17427a}.bar{background:#e8eff8}
+main>p,main>h3,main>small{background:#ffffffe6;border-radius:10px;padding:8px 12px}
+.tabs button{background:none;color:#4d5870}.tabs .on{background:#fff;color:#17427a}
+#fab{background:#d9a21b;color:#1a2233;box-shadow:0 6px 18px #00000040}
+@media(max-width:899px){body{padding-top:calc(92px + env(safe-area-inset-top))}
+header{flex-direction:column;justify-content:center;gap:4px;height:calc(92px + env(safe-area-inset-top))}
+header>span:first-child{position:static;transform:none;font-size:16px}header>span:last-child{margin-left:0}}
+header{background:#fff;color:#17427a;border-bottom:3px solid #17427a}
+header>span:first-child{background:none;color:#17427a}
+header #out{color:#17427a!important}
+#who{color:#17427a}</style></head><body>
+<header><span id="title">HR &amp; Admin Control Center</span><span><span id="who"></span> <button id="out" onclick="logout()" hidden style="background:#fff;color:#1a73e8;padding:6px 10px;font-size:13px">Đăng xuất</button></span></header>
 <main id="main"></main><nav id="nav"></nav><button id="fab" onclick="parent=null;openSheet()" aria-label="Giao việc" hidden>＋</button><div id="sheet" hidden></div><div id="toast" role="status" hidden></div>
 <script>
 // Dán URL ứng dụng web Apps Script (kết thúc bằng /exec) vào đây
-const API_URL='https://script.google.com/macros/s/AKfycbyzo4eNQosOf9ZX-74M72g4KCbl6G5F8sCRElP7WzAPYNT7PJJuATG0v99kblxgq-r3/exec';
+const API_URL='https://script.google.com/macros/s/AKfycbxBQ3alb6wiJp429chdu5Q2xs5Lz2NsuXVK_waXNtvPAxcHdJhSF9ghLK6lPZ4J9hw/exec';
 let token, D, tab='baocao', st='Mới', mine=true, edit=null, busy=false, seq=0, dirty=false, parent=null;
 const $=id=>document.getElementById(id), val=id=>$(id).value;
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -143,10 +169,10 @@ const xacnhan=id=>api('capnhat',{id,trangthai:'Hoàn thành',ghichu:D.tasks.find
 
 let rY=String(new Date().getFullYear()), rE='', rG='nguoinhan';
 const KINDS=[
-  ['Xong đúng hạn','#188038',t=>t.trangthai==='Hoàn thành'&&!late(t)],
-  ['Xong trễ','#e37400',t=>t.trangthai==='Hoàn thành'&&late(t)],
+  ['Xong đúng hạn','#17427a',t=>t.trangthai==='Hoàn thành'&&!late(t)],
+  ['Xong trễ','#d9a21b',t=>t.trangthai==='Hoàn thành'&&late(t)],
   ['Chưa xong, đã trễ','#c5221f',t=>t.trangthai!=='Hoàn thành'&&late(t)],
-  ['Chưa xong, còn hạn','#1a73e8',t=>t.trangthai!=='Hoàn thành'&&!late(t)]];
+  ['Chưa xong, còn hạn','#7fa8d9',t=>t.trangthai!=='Hoàn thành'&&!late(t)]];
 let timer;
 function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,2500)}
 const ICON={nay:'M12 3v2M12 19v2M3 12h2M19 12h2M12 8a4 4 0 100 8 4 4 0 000-8z',viec:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',giao:'M12 5v14M5 12h14',baocao:'M5 20v-8M12 20V4M19 20v-11',tk:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-8 15-8 16 0'};
@@ -155,6 +181,25 @@ function pick(v){
   $('nd').value=v;
   if(m&&['Cao','Trung bình','Thấp'].includes(m.uutien))$('ut').value=m.uutien;
   $('luu').checked=false;
+}
+function giaoDien(){
+  fetch(API_URL,{method:'POST',body:JSON.stringify({fn:'giaodien',args:[]})}).then(r=>r.json()).then(x=>{
+    if(x.ok)for(const k of ['logo','nen'])document.documentElement.style.setProperty('--'+k,x.r[k]?`url("${x.r[k]}")`:'none');
+  }).catch(()=>{});
+}
+const luuAnh=(loai,anh)=>run('api',[token,'anh',{loai,anh}],r=>{D=r;giaoDien();toast('Đã lưu')});
+function taiAnh(loai,file){
+  if(!file)return;
+  const img=new Image();
+  img.onload=()=>{
+    const k=Math.min(1,(loai==='logo'?256:1280)/Math.max(img.width,img.height)), c=document.createElement('canvas');
+    c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(img.src);
+    luuAnh(loai,loai==='logo'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',0.7));
+  };
+  img.onerror=()=>alert('Không đọc được ảnh.');
+  img.src=URL.createObjectURL(file);
 }
 const views={
  nay(){
@@ -205,8 +250,8 @@ const views={
   const thuTu=['Cao','Trung bình','Thấp'];
   return filters+`<div class="so"><div><b>${goc.length}</b>Tổng việc</div><div><b>${pc(done.length,goc.length)}%</b>Hoàn thành</div><div><b class="late">${pc(goc.filter(late).length,goc.length)}%</b>Trễ</div><div><b>${pc(ok,done.length)}%</b>KPI đúng hạn</div></div>`+
   khung('Tiến độ',tron(goc,KINDS.map(([n,c,f])=>[n,c,goc.filter(f)])))+
-  khung('Trạng thái',tron(goc,[['Mới','#8b96ab'],['Đang làm','#1a73e8'],['Hoàn thành','#188038']].map(([n,c])=>[n,c,goc.filter(t=>t.trangthai===n)])))+
-  `<small>Màu trên cột: xanh lá đúng hạn, cam xong trễ, đỏ đang trễ, xanh dương còn hạn.</small>`+
+  khung('Trạng thái',tron(goc,[['Mới','#8b96ab'],['Đang làm','#7fa8d9'],['Hoàn thành','#17427a']].map(([n,c])=>[n,c,goc.filter(t=>t.trangthai===n)])))+
+  `<small>Màu trên cột: xanh đậm đúng hạn, vàng xong trễ, đỏ đang trễ, xanh nhạt còn hạn.</small>`+
   khung('Nhân viên',ngang(nhom(a,t=>t.nguoinhan),name))+
   khung('Mức ưu tiên',ngang(nhom(goc,t=>t.uutien).sort((x,y)=>thuTu.indexOf(x[0])-thuTu.indexOf(y[0])),esc))+
   khung('Theo tháng',`<div class="cot">${thang.map(([k,l])=>`<div><b>${l.length}</b><i style="height:${l.length*100/top}px"></i>${k.slice(5)}/${k.slice(2,4)}</div>`).join('')}</div>`)+
@@ -217,6 +262,7 @@ const views={
   <input id="old" type="password" placeholder="Mật khẩu cũ"><input id="moi" type="password" placeholder="Mật khẩu mới (từ 6 ký tự)">
   <button onclick="api('pw',{old:val('old'),moi:val('moi')},'Đã đổi mật khẩu')">Đổi mật khẩu</button>`;
   if(D.me.quyen!=='IT'||D.me.mk_tam==='1')return h;
+  h+=`<h3>Logo và hình nền</h3><div class="row">${[['logo','Logo'],['nen','Hình nền']].map(([k,l])=>`<label>${l}<input type="file" accept="image/*" onchange="taiAnh('${k}',this.files[0])"></label><button class="ghost" onclick="luuAnh('${k}','')">Xóa ${l.toLowerCase()}</button>`).join('')}</div>`;
   const u=D.users.find(x=>x.id===edit)||{hoatdong:'1'};
   return h+`<h3>${edit?'Sửa user '+esc(edit):'Thêm user'}</h3>
   <input id="uid" placeholder="ID đăng nhập" value="${esc(u.id)}" ${edit?'readonly':''}>
@@ -261,5 +307,6 @@ function sync(){
     }).catch(()=>{}).finally(next);
 }
 shell();
+giaoDien();
 sync();
 </script></body></html>
